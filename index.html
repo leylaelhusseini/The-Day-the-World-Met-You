@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Day the World Met You</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="room.css">
+  </head>
+  <body>
+    <video id="bg" src="loader.mp4" autoplay muted loop playsinline></video>
+    <canvas id="globe"></canvas>
+    <div id="room">
+      <button id="tv">watch tv</button>
+      <div id="tvScreen">
+        <div class="tvset">
+          <video id="show" playsinline controls></video>
+        </div>
+        <button id="back">back</button>
+        <button id="next">next show</button>
+      </div>
+      <button id="macbook">open macbook</button>
+      <div id="macScreen">
+        <div class="macset">
+          <button class="app" id="camera" aria-label="camera"></button>
+          <button class="app" id="calculator"></button>
+          <button class="app" id="notes"></button>
+          <button class="app" id="files" aria-label="files"></button>
+          <div class="window" id="cameraApp">
+            <div class="bar"><span>camera</span><button class="x">✕</button></div>
+            <div class="inside">
+              <video id="cam" autoplay muted playsinline></video>
+              <button id="snap">take photo</button>
+              <p id="camText"></p>
+            </div>
+          </div>
+          <div class="window" id="filesApp">
+            <div class="bar"><span>files</span><button class="x">✕</button></div>
+            <div class="inside">
+              <div id="photos"></div>
+            </div>
+          </div>
+          <div class="window" id="calculatorApp">
+            <div class="bar"><span>calculator</span><button class="x">✕</button></div>
+            <div class="inside">
+              <div id="display"></div>
+              <div id="result">0</div>
+              <div class="keys">
+              <button class="op" onclick="appendtodisplay('+')">+</button>
+              <button onclick="appendtodisplay('7')">7</button>
+              <button onclick="appendtodisplay('8')">8</button>
+              <button onclick="appendtodisplay('9')">9</button>
+              <button class="op" onclick="appendtodisplay('-')">-</button>
+              <button onclick="appendtodisplay('4')">4</button>
+              <button onclick="appendtodisplay('5')">5</button>
+              <button onclick="appendtodisplay('6')">6</button>
+              <button class="op" onclick="appendtodisplay('*')">*</button>
+              <button onclick="appendtodisplay('1')">1</button>
+              <button onclick="appendtodisplay('2')">2</button>
+              <button onclick="appendtodisplay('3')">3</button>
+              <button class="op" onclick="appendtodisplay('/')">/</button>
+              <button onclick="appendtodisplay('0')">0</button>
+              <button onclick="appendtodisplay('.')">.</button>
+              <button class="eq" onclick="equal()">=</button>
+              <button class="wide" onclick="clears()">C</button>
+              <button class="wide" onclick="deletelast()">Del</button>
+              </div>
+            </div>
+          </div>
+          <div class="window" id="notesApp">
+            <div class="bar"><span>notes</span><button class="x">✕</button></div>
+            <div class="inside">
+              <h2>My Personal Notes.</h2>
+              <form id="noteForm">
+                <input type="text" placeholder="Title" id="noteTitle">
+                <textarea id="noteText" placeholder="Write your note"></textarea>
+                <button>Save Note</button>
+                <button type="button" id="displayNote">Display Note</button>
+                <button type="button" id="clearNote">Clear Note</button>
+              </form>
+              <h3 id="savedTitle"></h3>
+              <p id="savedText"></p>
+            </div>
+          </div>
+        </div>
+        <button id="closeMac">back</button>
+      </div>
+    </div>
+    <div id="loader">
+      <video src="loader.mp4" autoplay muted loop playsinline></video>
+    </div>
+    <nav>
+      <button id="home">home</button>
+      <button id="memories">memories</button>
+      <button id="about">about</button>
+    </nav>
+    <div id="title" class="box show">
+      <h1>The Day the World Met You</h1>
+      <p>Somewhere, a window was open. Someone was waiting for you.</p>
+      <button id="start">take me back</button>
+    </div>
+    <form id="form" class="box paper">
+      <h2>dear little one,</h2>
+      <label for="birthday">you arrived on</label>
+      <input type="date" id="birthday" min="1940-01-01" required>
+      <label for="city">in a place called</label>
+      <input type="text" id="city" placeholder="your birth city" required>
+      <button>remember</button>
+    </form>
+    <div id="day" class="box paper">
+      <h2 id="where"></h2>
+      <p id="weather"></p>
+      <img id="sky" alt="space picture from your birthday">
+      <p id="skyText"></p>
+      <button id="save">save this day</button>
+    </div>
+    <div id="memoryBox" class="box paper">
+      <button class="close" id="close">✕</button>
+      <h2>my memories</h2>
+      <button id="add">add a memory</button>
+      <ul id="list"></ul>
+    </div>
+    <form id="addForm" class="box paper">
+      <h2>new memory</h2>
+      <label for="myDate">when was it?</label>
+      <input type="date" id="myDate" required>
+      <label for="myNote">what happened?</label>
+      <input type="text" id="myNote" placeholder="write it here" required>
+      <label for="myPicture">a picture</label>
+      <input type="file" id="myPicture" accept="image/*">
+      <button id="keep">keep it</button>
+    </form>
+    <div id="aboutBox" class="box paper">
+      <h2>about</h2>
+      <p>type your birthday and birth city and see the world on that day.</p>
+      <p>weather and city from <a href="https://open-meteo.com/" target="_blank">Open-Meteo</a></p>
+      <p>earth images from <a href="http://www.shadedrelief.com/natural3/index.html" target="_blank">Shaded Relief</a></p>
+      <p>space picture from <a href="https://api.nasa.gov/" target="_blank">NASA</a></p>
+    </div>
+    <div id="eyes">
+      <div id="top"></div>
+      <div id="bottom"></div>
+      <p id="hello" dir="auto"></p>
+    </div>
+    <script src="main.js" ></script>
+    <script src="three.js"></script>
+    <script src="room.js"></script>
+    <script src="mac.js"></script>
+    <script src="globe.js"></script>
+  </body>
+</html>
